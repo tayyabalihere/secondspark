@@ -1,0 +1,24 @@
+@startuml
+component "React application" as UI
+component "Vite /api proxy" as Proxy
+package "NestJS application" {
+  component "Account and project API" as API
+  component "Community and admin API" as Community
+  component "Session / role checks" as Auth
+  component "Reminder worker" as Reminders
+  component "Prisma data client" as Prisma
+}
+database "Local PostgreSQL" as DB
+folder "Protected local uploads" as Files
+UI --> Proxy : same-origin HTTP
+Proxy --> API
+Proxy --> Community
+API --> Auth
+Community --> Auth
+Auth --> Prisma
+API --> Prisma
+Community --> Prisma
+Reminders --> Prisma
+Prisma --> DB
+Community --> Files : authenticated file operations
+@enduml

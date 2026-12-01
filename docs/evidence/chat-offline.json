@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-23",
+  "passed": true,
+  "chatAssertionsPassed": 129,
+  "method": "dev:offline; non-local Node sockets/DNS denied, loopback permitted; no Windows network changes",
+  "externalControlDenied": true,
+  "restartHistoryPreserved": true,
+  "fixturesCleaned": true
+}

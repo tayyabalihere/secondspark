@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-23",
+  "passed": true,
+  "scope": [
+    "expanded project form persistence",
+    "screenshot file chooser/upload/render",
+    "completed story publication and public collection",
+    "story unpublication",
+    "owner analytics display",
+    "insights filter drill-through",
+    "collection and sort controls",
+    "selected-project continuation through login"
+  ],
+  "viewportChecks": [
+    {
+      "width": 1440,
+      "documentWidth": 1425
+    },
+    {
+      "width": 390,
+      "documentWidth": 375,
+      "brokenImages": 0
+    }
+  ],
+  "fixtureCleaned": true,
+  "existingProjectsRetained": 3,
+  "screenshots": [
+    "project-showcase-browser.jpg",
+    "revival-story-browser.jpg",
+    "discovery-insights-browser.jpg"
+  ]
+}

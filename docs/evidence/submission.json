@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-19",
+  "reportPages": 23,
+  "reportNativeExport": "Microsoft Word",
+  "reportPageReview": "all pages reviewed",
+  "presentationSlides": 14,
+  "presentationNativeRender": "Microsoft PowerPoint",
+  "presentationPackageFindings": 0,
+  "presentationGeometryFindings": 0,
+  "renderedDiagrams": 10,
+  "build": "pass",
+  "unitTestsPassed": 3,
+  "platformAssertionsPassed": 127
+}

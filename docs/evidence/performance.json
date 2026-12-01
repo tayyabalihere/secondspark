@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-19T12:15:15.287Z",
+  "fixtureProjects": 100,
+  "totalProjectsDuringTest": 103,
+  "concurrency": 1,
+  "warmupsPerEndpoint": 3,
+  "listing": {
+    "samples": 30,
+    "p50Ms": 18.95,
+    "p95Ms": 23.01,
+    "maxMs": 24.3,
+    "targetP95Ms": 2000,
+    "passed": true
+  },
+  "detail": {
+    "samples": 30,
+    "p50Ms": 12.62,
+    "p95Ms": 17.33,
+    "maxMs": 19.71,
+    "targetP95Ms": 2000,
+    "passed": true
+  },
+  "scope": "Local development servers and warm database on this PC; not a production load benchmark."
+}

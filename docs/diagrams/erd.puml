@@ -1,0 +1,60 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity User {
+  *id : String <<PK>>
+  --
+  email : String <<UNIQUE>>
+  role : String
+  suspended : Boolean
+}
+entity Project {
+  *id : String <<PK>>
+  --
+  ownerId : String <<FK>>
+  status : String
+  capacity : Integer
+}
+entity Membership {
+  *id : String <<PK>>
+  --
+  projectId : String <<FK>>
+  userId : String <<FK>>
+  role : String
+}
+entity CollaborationRequest {
+  *id : String <<PK>>
+  --
+  projectId : String <<FK>>
+  userId : String <<FK>>
+  status : String
+}
+entity Milestone {
+  *id : String <<PK>>
+  --
+  projectId : String <<FK>>
+}
+entity Task {
+  *id : String <<PK>>
+  --
+  projectId : String <<FK>>
+  assigneeId : String <<FK nullable>>
+  milestoneId : String <<FK nullable>>
+}
+User ||--o{ Project : owns
+User ||--o{ Membership : joins
+Project ||--|{ Membership : includes
+User ||--o{ CollaborationRequest : submits
+Project ||--o{ CollaborationRequest : receives
+Project ||--o{ Milestone : plans
+Project ||--o{ Task : tracks
+User |o--o{ Task : assigned
+Milestone |o--o{ Task : groups
+note bottom
+Core collaboration entities shown.
+Session, Notification, Favorite, ProjectReport,
+Attachment, Comment, Activity, Category and Setting
+appear in the data dictionary and Prisma schema.
+end note
+@enduml
+

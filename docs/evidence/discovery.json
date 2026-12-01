@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01T16:25:32.358Z",
+  "passed": true,
+  "assertions": 79,
+  "coverage": [
+    "revival fields and URL validation",
+    "permissions",
+    "similarity and listing exclusions",
+    "insights counts",
+    "deduplicated visitors and owner-only analytics",
+    "screenshots, signatures, local bytes, limits and access",
+    "completed public stories, drafts, publication, privacy and moderation"
+  ],
+  "existingDataReset": false
+}

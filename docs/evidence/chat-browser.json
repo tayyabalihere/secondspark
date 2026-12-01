@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-23",
+  "passed": true,
+  "sessions": "Independent localhost and 127.0.0.1 cookies in the same browser engine",
+  "checks": [
+    "Founder registration selector and profile label",
+    "project chat before application",
+    "Founder reply and automatic polling",
+    "Sent/Read status",
+    "contributor profile chat button",
+    "separate profile/project threads",
+    "acceptance then continued project chat",
+    "applicant chat entry",
+    "block/unblock disables and restores both sides",
+    "Founder inbox filter and person/project search",
+    "history after restart"
+  ],
+  "viewportChecks": [
+    {
+      "width": 1440,
+      "documentWidth": 1425
+    },
+    {
+      "width": 390,
+      "documentWidth": 375
+    },
+    {
+      "width": 794,
+      "documentWidth": 778
+    }
+  ],
+  "fixtureCleaned": true,
+  "existingProjectsRetained": 3,
+  "screenshot": "private-chat-browser.jpg"
+}

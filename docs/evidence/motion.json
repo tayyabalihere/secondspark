@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-29",
+  "reference": "https://animmasterlib.dev/",
+  "implementation": [
+    "apps/web/src/motion.ts",
+    "apps/web/src/motion.css"
+  ],
+  "checks": {
+    "desktop1440Overflow": false,
+    "mobile390Overflow": false,
+    "pointerCoordinatesUpdated": true,
+    "settledCardsVisible": 3,
+    "chatSearchSurvivedPolling": true,
+    "editModalEscape": true,
+    "mobileDrawerRouting": true,
+    "observedConsoleErrors": 0,
+    "reducedMotion": "code reviewed; OS preference not changed"
+  },
+  "screenshot": "motion-mobile.jpg"
+}

@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor Student
+actor Administrator
+usecase "1 Account management" as Accounts
+usecase "2 Project discovery" as Projects
+usecase "3 Collaboration and membership" as Teams
+usecase "4 Work and resources" as Work
+usecase "5 Notifications" as Notices
+usecase "6 Moderation" as Moderation
+database "Users and sessions" as D1
+database "Projects and categories" as D2
+database "Requests and membership" as D3
+database "Tasks milestones files\nand discussion" as D4
+database "Notifications" as D5
+database "Reports and settings" as D6
+Student --> Accounts : profile and authentication
+Accounts --> D1 : read and update
+Student --> Projects : publish and search
+Projects --> D2 : read and update
+Student --> Teams : apply and review
+Teams --> D3 : read and update
+Teams --> Notices : application events
+Student --> Work : work updates and resources
+Work --> D4 : read and update
+Work --> Notices : assignment and deadline events
+Notices --> D5 : persist and read
+Student --> Moderation : complaints
+Administrator --> Moderation : review and settings
+Moderation --> D6 : reports and decisions
+Moderation --> D1 : account access
+Moderation --> D2 : content visibility
+Notices --> Student : activity notices
+@enduml

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01T16:25:34.634Z",
+  "passed": true,
+  "assertions": 129,
+  "coverage": [
+    "Founder registration and automatic creator promotion",
+    "owner/admin boundaries",
+    "profile/project threads and reuse",
+    "private participant authorization including admin exclusion",
+    "before/after contribution and archived history",
+    "idempotent sends, unread/read cursors and receipts",
+    "history pagination",
+    "global blocks and suspension",
+    "message validation and rate limiting"
+  ],
+  "existingDataReset": false
+}

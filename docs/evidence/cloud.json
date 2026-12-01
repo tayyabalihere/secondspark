@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01T16:30:00.987Z",
+  "passed": true,
+  "assertions": 35,
+  "provider": "Supabase REST-compatible local fixture, not a live Supabase account",
+  "coverage": [
+    "built SPA/API same origin",
+    "production Secure/HttpOnly cookie",
+    "origin/CSRF checks",
+    "private storage bytes and access boundaries",
+    "object persistence across API restart",
+    "RLS enabled",
+    "private screenshot access",
+    "delete"
+  ],
+  "actualCloudDeployed": false
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-29",
+  "passed": true,
+  "scope": "Charcoal/lime reference-inspired app redesign",
+  "frontendBuild": "pass",
+  "browserChecks": [
+    "mobile bottom navigation",
+    "full menu drawer navigation",
+    "Escape closes drawer and restores focus",
+    "login modal layers above drawer",
+    "Founder profile fields and select rendering",
+    "project search and card presentation",
+    "populated incoming/outgoing private chat styles",
+    "desktop/tablet/mobile overflow review"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "documentWidth": 1430
+    },
+    {
+      "width": 820,
+      "documentWidth": 810
+    },
+    {
+      "width": 390,
+      "documentWidth": 380
+    }
+  ],
+  "localFontsAndCssVisuals": true,
+  "fixtureCleaned": true,
+  "existingProjectsRetained": 3,
+  "screenshots": [
+    "theme-desktop.jpg",
+    "theme-mobile.jpg",
+    "theme-chat-desktop.jpg"
+  ]
+}

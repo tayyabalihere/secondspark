@@ -1,0 +1,25 @@
+@startuml
+[*] --> DRAFT : save draft
+[*] --> PUBLISHED : publish for recruitment
+[*] --> ACTIVE : publish and start work
+DRAFT --> PUBLISHED
+DRAFT --> ACTIVE
+DRAFT --> CANCELLED
+PUBLISHED --> ACTIVE
+PUBLISHED --> ON_HOLD
+PUBLISHED --> CANCELLED
+ACTIVE --> ON_HOLD
+ACTIVE --> COMPLETED : all tasks and milestones done
+ACTIVE --> CANCELLED
+ON_HOLD --> ACTIVE
+ON_HOLD --> CANCELLED
+CANCELLED --> ON_HOLD
+CANCELLED --> ARCHIVED
+COMPLETED --> ARCHIVED
+ARCHIVED --> ON_HOLD
+note right of ACTIVE
+Recruitment is a separate flag.
+Only ACTIVE and PUBLISHED can recruit.
+Owner must reopen it after hold/restore.
+end note
+@enduml

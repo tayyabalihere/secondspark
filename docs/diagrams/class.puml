@@ -1,0 +1,60 @@
+@startuml
+class User {
+  id: String
+  email: String
+  skills: String[]
+  role: String
+  suspended: Boolean
+}
+class Project {
+  id: String
+  status: String
+  recruiting: Boolean
+  capacity: Integer
+  agreementVersion: Integer
+}
+class Membership {
+  role: String
+  joinedAt: DateTime
+}
+class CollaborationRequest {
+  status: String
+  agreementSnapshot: String
+  agreementAcceptedAt: DateTime?
+}
+class Task {
+  status: String
+  dueAt: DateTime?
+}
+class Milestone {
+  status: String
+  dueAt: DateTime?
+}
+class Notification
+class Session
+class ProjectReport
+class Attachment
+class Comment
+class Activity
+class Favorite
+User "1" -- "0..*" Project : owns
+User "1" -- "0..*" Membership
+Project "1" -- "1..*" Membership
+User "1" -- "0..*" CollaborationRequest
+Project "1" -- "0..*" CollaborationRequest
+Project "1" -- "0..*" Task
+User "0..1" -- "0..*" Task : assignee
+Project "1" -- "0..*" Milestone
+Milestone "0..1" -- "0..*" Task
+User "1" -- "0..*" Notification
+User "1" -- "0..*" Session
+Project "1" -- "0..*" ProjectReport
+User "1" -- "0..*" ProjectReport
+Project "1" -- "0..*" Attachment
+Project "1" -- "0..*" Comment
+User "1" -- "0..*" Comment
+Project "1" -- "0..*" Activity
+User "1" -- "0..*" Activity
+User "1" -- "0..*" Favorite
+Project "1" -- "0..*" Favorite
+@enduml

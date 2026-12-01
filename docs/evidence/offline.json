@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-19T12:16:52.022Z",
+  "passed": true,
+  "method": "API and frontend Node processes launched with scripts/offline-guard.mjs, which blocks non-loopback sockets and DNS. Final API regression ran against those processes. External-network negative control denied before connection.",
+  "platformAssertions": 127,
+  "externalRuntimeAssetsInProfileDOM": [],
+  "systemNetworkSettingsChanged": false,
+  "physicalWifiDisconnectionClaimed": false
+}

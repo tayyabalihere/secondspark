@@ -1,0 +1,27 @@
+@startuml
+actor Owner
+participant "React UI" as UI
+participant "NestJS API" as API
+participant "Auth guard" as Auth
+database PostgreSQL as DB
+Owner -> UI: Accept pending application
+UI -> API: PATCH /api/requests/:id (ACCEPTED)
+API -> Auth: Validate session and active account
+Auth -> DB: Read session and user
+DB --> Auth: User / role / expiry
+Auth --> API: Authenticated owner
+API -> DB: BEGIN serializable
+API -> DB: Read pending request, project and members
+alt Owner, conditions and capacity valid
+  API -> DB: Create Membership
+  API -> DB: Update request + notification + activity
+  API -> DB: COMMIT
+  DB --> API: Success
+  API --> UI: 200 Accepted
+  UI --> Owner: Updated team and application
+else Invalid or concurrent transaction conflict
+  API -> DB: ROLLBACK
+  API --> UI: 400 / 403 / 409
+  UI --> Owner: Explanation; refresh/retry on conflict
+end
+@enduml

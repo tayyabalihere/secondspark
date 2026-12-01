@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+actor Student
+actor "Project owner" as Owner
+actor "Team member" as Member
+actor "Maintainer" as Maintainer
+actor "Assigned contributor" as Contributor
+actor Administrator
+Student <|-- Owner
+Student <|-- Member
+Member <|-- Maintainer
+Member <|-- Contributor
+rectangle SecondSpark {
+  usecase "Register / authenticate" as Auth
+  usecase "Edit profile / recover account" as Profile
+  usecase "Discover / filter / save / match" as Discover
+  usecase "Publish / edit / change lifecycle" as Publish
+  usecase "Apply / accept conditions / withdraw" as Apply
+  usecase "Review applications" as Review
+  usecase "Assign roles / remove member" as Team
+  usecase "Manage tasks and milestones" as Work
+  usecase "Update assigned task status" as Status
+  usecase "Read team resources" as Read
+  usecase "Discuss / upload resources" as Collaborate
+  usecase "Report content" as Report
+  usecase "Moderate users / content / reports" as Moderate
+  usecase "Manage categories / registration" as Settings
+}
+Student --> Auth
+Student --> Profile
+Student --> Discover
+Student --> Apply
+Student --> Report
+Owner --> Publish
+Owner --> Review
+Owner --> Team
+Owner --> Work
+Owner --> Collaborate
+Maintainer --> Work
+Maintainer --> Collaborate
+Contributor --> Status
+Contributor --> Collaborate
+Member --> Read
+Administrator --> Moderate
+Administrator --> Settings
+@enduml

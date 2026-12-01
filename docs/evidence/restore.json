@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-23T00:08:28.422Z",
+  "passed": true,
+  "method": "Stopped physical backup restored to isolated PostgreSQL cluster on port 5434; all public table row counts, SHA-256 content hashes and uploaded file hashes compared.",
+  "backupPath": "E:\\SCD Project\\.local\\backups\\acceptance-1795392495326",
+  "restoredPath": "E:\\SCD Project\\.local\\restore-check\\1795392495326",
+  "tables": {
+    "Activity": {
+      "count": 2,
+      "sha256": "53f55ced12f6481b56f0c859d283a8e7e92190b4e186d744f2cb6c39cc419eb5"
+    },
+    "Attachment": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Category": {
+      "count": 4,
+      "sha256": "1a99541b04512b5e7fdae13786f62c26aeae274e0f7c7a470ac9b187252ea9c5"
+    },
+    "CollaborationRequest": {
+      "count": 1,
+      "sha256": "fdc70be8e9a9dc5a274f1b48554db302e8541f693fc2324afaec9f4f11e3a83c"
+    },
+    "Comment": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Conversation": {
+      "count": 2,
+      "sha256": "c934b7ff7dd07ab4a263da147e0c029ae1c5e325f3f05ed455d548c016c0b3cc"
+    },
+    "DirectMessage": {
+      "count": 3,
+      "sha256": "496f07a90cd9a6fd98b11bf8a32f3ab94b3cfb87953d57dcd398bd33eed6865a"
+    },
+    "Favorite": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Membership": {
+      "count": 5,
+      "sha256": "8daea4002c93862993f821c35272343e723c3a323fc5fbeeb2b517dbd338d222"
+    },
+    "Milestone": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Notification": {
+      "count": 2,
+      "sha256": "4a810546778ad8e4c75227ed32a3ee8a91d172ec1f454bc8f3e8aaf46bb3e879"
+    },
+    "Project": {
+      "count": 4,
+      "sha256": "854ccc162840abb29432231f353f8d20c001bac86a6540b63f63fa9d699463ae"
+    },
+    "ProjectImage": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ProjectReport": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ProjectView": {
+      "count": 1,
+      "sha256": "e850a728d5cd4c0d16ae621369777044901ecddbe77058d70922a0d48bc8548c"
+    },
+    "Session": {
+      "count": 5,
+      "sha256": "2b89a0b66d359a098cb2c4d11798937cee9a88d38665bcd16778105b6f0edd06"
+    },
+    "Setting": {
+      "count": 1,
+      "sha256": "84ec29e74e155e9007701b51ab94665c15cd9b9f84a843a070b6ecd364a2809f"
+    },
+    "Task": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "User": {
+      "count": 5,
+      "sha256": "49e1b0141211593faf22cfe7ca2f99c3be4eb9147ae3af2734e22c5a6016bee6"
+    },
+    "UserBlock": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "_prisma_migrations": {
+      "count": 5,
+      "sha256": "652d9ebf70db27b43031ba57423a289cc782cb1a637d30f356f52fc3b970827f"
+    }
+  },
+  "resourceFilesCompared": 1,
+  "resourceHashesMatched": true,
+  "resourceProofWasTemporary": true,
+  "productionDataOverwritten": false
+}

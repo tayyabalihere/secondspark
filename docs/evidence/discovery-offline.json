@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-23",
+  "passed": true,
+  "method": "dev:offline: non-local Node sockets and DNS denied; Windows adapter settings unchanged",
+  "listingRuleTestsPassed": 3,
+  "discoveryAssertionsPassed": 79,
+  "frontendHttpStatus": 200,
+  "externalNegativeControl": "Offline rehearsal blocks non-local networking.",
+  "fixtureCleanup": true
+}

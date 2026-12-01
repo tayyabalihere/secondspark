@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+rectangle "Student\nOwner / member / applicant" as Student
+rectangle "Administrator" as Admin
+usecase "SecondSpark" as Platform
+Student --> Platform : profile, project, application, work update
+Platform --> Student : listings, decisions, work and notices
+Admin --> Platform : moderation and configuration
+Platform --> Admin : reports, accounts and activity
+@enduml

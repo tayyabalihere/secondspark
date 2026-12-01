@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-19T12:11:21.764Z",
+  "sessionIsolation": "Two host-isolated browser sessions in the in-app browser: 127.0.0.1 owner/administrator and localhost contributor. These use separate cookies; no unrelated browser data was inspected.",
+  "passed": [
+    "Independent owner and contributor login",
+    "Terms acceptance and collaboration application",
+    "Owner approval and membership creation",
+    "Owner creates a milestone and assigns a linked dated task",
+    "Contributor updates assigned task through In progress and Done",
+    "Owner sees completion, completes milestone and project",
+    "Contributor saves an external portfolio; owner sees its link after refresh",
+    "Contributor submits report; administrator resolves it; reporter sees resolution",
+    "Combined category, text, technology, skill and difficulty filters checked in an earlier rehearsal",
+    "Modal focus isolation, Tab wrap, Escape and focus restoration checked",
+    "Profile form audit: 11 controls, none unlabelled, no external runtime assets in DOM"
+  ],
+  "screenshots": [
+    "owner-application.jpg",
+    "profile-acceptance.jpg",
+    "admin-resolution.jpg"
+  ],
+  "fixturesCleaned": true,
+  "limitations": "This is scoped coursework acceptance, not a formal accessibility certification or a multi-engine browser compatibility audit."
+}

@@ -1,0 +1,36 @@
+@startuml
+start
+:Student opens published project;
+if (Authenticated?) then (yes)
+else (no)
+  :Log in;
+endif
+:Review skills, capacity and contribution conditions;
+:Enter application message;
+if (Conditions supplied?) then (yes)
+  :Accept current conditions;
+endif
+:Submit application;
+:API validates membership, capacity,
+recruitment and duplicate request;
+if (Valid?) then (yes)
+  :Store Pending request and agreement snapshot;
+  :Notify owner;
+  :Owner reviews application;
+  if (Accept?) then (yes)
+    :Recheck capacity, account and conditions
+inside serializable transaction;
+    if (Still valid?) then (yes)
+      :Create membership and mark Accepted;
+    else (no)
+      :Reject action; refresh/retry as appropriate;
+    endif
+  else (no)
+    :Mark Rejected;
+  endif
+  :Notify applicant of decision;
+else (no)
+  :Display validation error;
+endif
+stop
+@enduml

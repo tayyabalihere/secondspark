@@ -1,0 +1,25 @@
+@startuml
+node "Viva PC (Windows)" {
+  node "Web browser" {
+    artifact "React UI" as UI
+  }
+  node "Node.js" {
+    component "Vite 127.0.0.1:5173" as Vite
+    component "NestJS 127.0.0.1:3000" as API
+    component "Reminder interval" as Worker
+  }
+  database "Portable PostgreSQL\n127.0.0.1:5433" as DB
+  folder ".local/postgres" as Data
+  folder ".local/uploads" as Files
+}
+UI --> Vite : HTTP + cookie
+Vite --> API : /api proxy
+API --> DB : Prisma / TCP loopback
+Worker --> DB
+DB --> Data : persistent records
+API --> Files : protected resources
+note bottom of Data
+Back up database and resource files
+only after the app has stopped.
+end note
+@enduml

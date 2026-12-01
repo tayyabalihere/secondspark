@@ -1,0 +1,5 @@
+
+> test:platform
+> node scripts/platform-test.mjs
+
+PASS: 127 platform assertions covering lifecycle, milestones, roles, resources, agreement records, recovery, matching, moderation, reminders and concurrent capacity.

@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String
+  skills String[]
+  university String @default("")
+  portfolioUrl String @default("")
+  role String @default("STUDENT")
+  bio String @default("")
+  suspended Boolean @default(false)
+  recoveryHash String?
+  createdAt DateTime @default(now())
+  projects Project[]
+  requests CollaborationRequest[]
+  memberships Membership[]
+  sessions Session[]
+  notifications Notification[]
+  tasks Task[]
+  favorites Favorite[]
+  reports ProjectReport[]
+  activities Activity[]
+  comments Comment[]
+  projectViews ProjectView[]
+  conversationsA Conversation[] @relation("ChatA")
+  conversationsB Conversation[] @relation("ChatB")
+  directMessages DirectMessage[]
+  blocksMade UserBlock[] @relation("Blocker")
+  blocksReceived UserBlock[] @relation("Blocked")
+}
+model Session {
+  id String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+}
+model Project {
+  id String @id @default(cuid())
+  title String
+  description String
+  category String
+  technologies String[]
+  progress Int @default(0)
+  capacity Int @default(4)
+  status String @default("ACTIVE")
+  recruiting Boolean @default(true)
+  visibility String @default("PUBLIC")
+  difficulty String @default("Intermediate")
+  requiredSkills String[] @default([])
+  completedWork String[] @default([])
+  remainingWork String[] @default([])
+  agreementText String @default("")
+  agreementVersion Int @default(1)
+  abandonmentReason String @default("")
+  blockers String[] @default([])
+  revivalGoal String @default("")
+  repositoryUrl String @default("")
+  demoUrl String @default("")
+  videoUrl String @default("")
+  storyBefore String @default("")
+  storySolution String @default("")
+  storyOutcome String @default("")
+  storyLessons String @default("")
+  storyPublished Boolean @default(false)
+  storyPublishedAt DateTime?
+  moderated Boolean @default(false)
+  updatedAt DateTime @default(now()) @updatedAt
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+  requests CollaborationRequest[]
+  members Membership[]
+  tasks Task[]
+  milestones Milestone[]
+  favorites Favorite[]
+  reports ProjectReport[]
+  activities Activity[]
+  attachments Attachment[]
+  comments Comment[]
+  images ProjectImage[]
+  views ProjectView[]
+  conversations Conversation[]
+}
+model CollaborationRequest {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  message String
+  status String @default("PENDING")
+  agreementVersion Int @default(0)
+  agreementAcceptedAt DateTime?
+  agreementSnapshot String @default("")
+  createdAt DateTime @default(now())
+  @@unique([projectId, userId])
+}
+model Membership {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  role String @default("CONTRIBUTOR")
+  joinedAt DateTime @default(now())
+  @@unique([projectId, userId])
+}
+model Task {
+  id String @id @default(cuid())
+  title String
+  status String @default("TODO")
+  description String @default("")
+  dueAt DateTime?
+  milestoneId String?
+  milestone Milestone? @relation(fields: [milestoneId], references: [id], onDelete: SetNull)
+  updatedAt DateTime @default(now()) @updatedAt
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assigneeId String?
+  assignee User? @relation(fields: [assigneeId], references: [id])
+  createdAt DateTime @default(now())
+}
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message String
+  readAt DateTime?
+  dedupeKey String? @unique
+  createdAt DateTime @default(now())
+}
+model Milestone {
+  id String @id @default(cuid())
+  title String
+  description String @default("")
+  status String @default("TODO")
+  dueAt DateTime?
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks Task[]
+  createdAt DateTime @default(now())
+}
+model Favorite {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  @@id([userId, projectId])
+}
+model ProjectReport {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reason String
+  status String @default("OPEN")
+  resolution String @default("")
+  createdAt DateTime @default(now())
+}
+model Category {
+  name String @id
+  active Boolean @default(true)
+}
+model Setting {
+  key String @id
+  value String
+}
+model Activity {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action String
+  createdAt DateTime @default(now())
+}
+model Attachment {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  uploadedBy String
+  filename String
+  storedName String @unique
+  size Int
+  createdAt DateTime @default(now())
+}
+model Comment {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  text String
+  createdAt DateTime @default(now())
+}
+model ProjectImage {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  filename String
+  storedName String @unique
+  caption String @default("")
+  mimeType String
+  createdAt DateTime @default(now())
+}
+model ProjectView {
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstViewedAt DateTime @default(now())
+  @@id([projectId, userId])
+}
+model Conversation {
+  id String @id @default(cuid())
+  userAId String
+  userA User @relation("ChatA", fields: [userAId], references: [id], onDelete: Cascade)
+  userBId String
+  userB User @relation("ChatB", fields: [userBId], references: [id], onDelete: Cascade)
+  contextKey String @default("profile")
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  projectTitle String @default("")
+  lastReadA Int @default(0)
+  lastReadB Int @default(0)
+  createdAt DateTime @default(now())
+  lastMessageAt DateTime @default(now())
+  messages DirectMessage[]
+  @@unique([userAId, userBId, contextKey])
+}
+model DirectMessage {
+  seq Int @id @default(autoincrement())
+  conversationId String
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId String
+  sender User @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  clientId String
+  text String
+  createdAt DateTime @default(now())
+  @@unique([conversationId, senderId, clientId])
+  @@index([conversationId, seq])
+  @@index([senderId, createdAt])
+}
+model UserBlock {
+  blockerId String
+  blocker User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  @@id([blockerId, blockedId])
+}
